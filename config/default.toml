@@ -1,0 +1,109 @@
+# GSA default configuration.
+#
+# Don't edit this file for your own station. Create config/local.toml
+# (gitignored) and put only the values you want to change there, e.g.:
+#
+#   [station]
+#   latitude_deg = 32.1663
+#
+#   [rotator]
+#   mode = "real"
+#   hamlib_model = 603
+#
+# Every key below must exist; local.toml may override any of them.
+
+[station]
+name = "Herzliya"
+latitude_deg = 32.1663
+longitude_deg = 34.8433
+elevation_m = 50.0
+# Single elevation threshold used for pass prediction, tracking and scheduling.
+min_elevation_deg = 5.0
+
+[paths]
+# Relative paths are resolved from the project root.
+database = "data/gsa.db"
+tle_cache = "data/tle_cache.txt"
+
+[tle]
+refresh_hours = 24
+# Only sources that return plain 3-line TLE text. Celestrak asks clients not
+# to re-download the same group more than once every 2 hours.
+sources = [
+    "https://www.amsat.org/amsat/ftp/keps/current/nasabare.txt",
+    "https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=tle",
+    "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=tle",
+]
+
+[web]
+# 127.0.0.1 = reachable only from this machine. Use "0.0.0.0" to expose it
+# on the network (only once authentication exists).
+host = "127.0.0.1"
+port = 5010
+debug = false
+
+[tracking]
+# Move the antenna to the pass start position this many seconds before AOS.
+preposition_lead_s = 90.0
+# How often the rotator gets a new position during a pass.
+update_interval_s = 1.0
+# Don't send a new position unless the target moved at least this much.
+min_move_deg = 0.5
+# How often device health is checked (a failed check raises an ALERT).
+health_check_interval_s = 5.0
+# How far ahead the scheduler looks for passes.
+schedule_horizon_hours = 24.0
+
+# --- Hardware -------------------------------------------------------------
+# Each device has a mode:
+#   "real"      - use the physical device; startup fails loudly if it's missing
+#   "simulated" - use a stand-in (Hamlib dummy rotator, recorded IQ file, ...)
+#   "disabled"  - the system runs without this device at all
+# `python startup.py --simulate` forces every enabled device to "simulated".
+
+[rotator]
+mode = "simulated"
+# Hamlib rotator model number used in "real" mode (list them with `rotctl -l`).
+# 603 = Yaesu GS-232B (K3NG emulates this), 202 = Easycomm II (SatNOGS rotator),
+# 901 = SPID Rot2Prog. Simulated mode always uses model 1 (Hamlib dummy).
+hamlib_model = 603
+# Serial port of the rotator controller (e.g. "COM5", "/dev/ttyUSB0"), or
+# "auto" to try every serial port. An explicit port is safer: "auto" sends
+# rotator queries to whatever is plugged in.
+device = "auto"
+baud_rate = 9600
+# true: GSA starts and stops rotctld itself.
+# false: connect to a rotctld that is already running at rotctld_host:rotctld_port.
+spawn_rotctld = true
+# Path to the rotctld executable. "auto" = search PATH, then Tools/hamlib-*/bin.
+rotctld_path = "auto"
+rotctld_host = "127.0.0.1"
+rotctld_port = 4533
+# Mechanical limits. az_max > 360 means the rotator has overlap;
+# el_max > 90 means it can flip over the top.
+az_min = 0.0
+az_max = 360.0
+el_min = 0.0
+el_max = 90.0
+# Where the antenna rests between passes.
+park_az = 0.0
+park_el = 90.0
+
+[sdr]
+mode = "simulated"
+# SoapySDR device arguments. "" = first device found, or be specific, e.g.
+# "driver=rtlsdr,serial=00000001", "driver=airspy", "driver=hackrf".
+device_args = ""
+sample_rate = 1.0e6
+gain_db = 30.0
+# Simulated mode: recorded complex IQ file (.cf32 / .raw) played back
+# instead of a live device, at this sample rate.
+iq_file = ""
+iq_sample_rate = 48000.0
+
+[antenna_switch]
+# Relay-based switching between antenna feeds (e.g. VHF / UHF, later TX/RX).
+mode = "disabled"
+bands = ["VHF", "UHF"]
+# Controller port for the relay board, or "auto" to scan for it.
+device = "auto"

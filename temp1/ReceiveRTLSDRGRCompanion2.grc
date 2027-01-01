@@ -1,0 +1,483 @@
+blocks:
+- id: variable
+  name: af_carrier
+  parameters:
+    comment: ''
+    value: '1700'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1384
+    - 220.0
+    rotation: 0
+    state: enabled
+- id: variable
+  name: audio_rate
+  parameters:
+    comment: ''
+    value: '48000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1288
+    - 220.0
+    rotation: 0
+    state: enabled
+- id: variable
+  name: bandwidth
+  parameters:
+    comment: ''
+    value: '20000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 640
+    - 220.0
+    rotation: 0
+    state: enabled
+- id: variable
+  name: baud_rate
+  parameters:
+    comment: ''
+    value: '9600'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 960
+    - 220.0
+    rotation: 0
+    state: enabled
+- id: variable
+  name: channel_rate
+  parameters:
+    comment: ''
+    value: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1184
+    - 220.0
+    rotation: 0
+    state: enabled
+- id: variable
+  name: decimation_factor
+  parameters:
+    comment: ''
+    value: '10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1056
+    - 220.0
+    rotation: 0
+    state: enabled
+- id: variable
+  name: deviation
+  parameters:
+    comment: ''
+    value: '400'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1080
+    - 292.0
+    rotation: 0
+    state: enabled
+- id: variable
+  name: freq
+  parameters:
+    comment: ''
+    value: '436400318'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 536
+    - 220.0
+    rotation: 0
+    state: true
+- id: variable
+  name: freq_correction
+  parameters:
+    comment: ''
+    value: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 536
+    - 288.0
+    rotation: 0
+    state: true
+- id: variable
+  name: fsk_deviation_hz
+  parameters:
+    comment: ''
+    value: '4800'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 832
+    - 220.0
+    rotation: 0
+    state: enabled
+- id: variable
+  name: gain
+  parameters:
+    comment: ''
+    value: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 456
+    - 288.0
+    rotation: 0
+    state: true
+- id: variable
+  name: ismodem
+  parameters:
+    comment: ''
+    value: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 744
+    - 288.0
+    rotation: 0
+    state: enabled
+- id: variable
+  name: modulation
+  parameters:
+    comment: ''
+    value: '7'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 736
+    - 220.0
+    rotation: 0
+    state: true
+- id: variable
+  name: samp_rate
+  parameters:
+    comment: ''
+    value: 1.5e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 440
+    - 220.0
+    rotation: 0
+    state: enabled
+- id: variable
+  name: taps
+  parameters:
+    comment: ''
+    value: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 840
+    - 288.0
+    rotation: 0
+    state: enabled
+- id: analog_agc2_xx
+  name: analog_agc2_xx_0
+  parameters:
+    affinity: ''
+    alias: ''
+    attack_rate: 1e-1
+    comment: ''
+    decay_rate: 1e-2
+    gain: gain
+    max_gain: 1e3
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    reference: '1.0'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2800
+    - 616.0
+    rotation: 0
+    state: enabled
+- id: analog_am_demod_cf
+  name: analog_am_demod_cf_0
+  parameters:
+    affinity: ''
+    alias: ''
+    audio_decim: int(float(samp_rate)/float(audio_rate))
+    audio_pass: 10e3
+    audio_stop: 12e3
+    chan_rate: samp_rate
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1600
+    - 232.0
+    rotation: 0
+    state: true
+- id: analog_fm_demod_cf
+  name: analog_fm_demod_cf_0
+  parameters:
+    affinity: ''
+    alias: ''
+    audio_decim: '10'
+    audio_pass: 9e3
+    audio_stop: 12e3
+    chan_rate: samp_rate
+    comment: ''
+    deviation: '75000'
+    gain: '1.0'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tau: 75e-6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1600
+    - 344.0
+    rotation: 0
+    state: true
+- id: analog_random_source_x
+  name: analog_random_source_x_0
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    max: '1'
+    maxoutbuf: '0'
+    min: '0'
+    minoutbuf: '0'
+    num_samps: '1000'
+    repeat: 'True'
+    type: int
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 256
+    - 368.0
+    rotation: 0
+    state: disabled
+- id: analog_sig_source_x
+  name: analog_sig_source_x_0
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: '1'
+    comment: ''
+    freq: '-800'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    type: float
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2080
+    - 736.0
+    rotation: 0
+    state: enabled
+- id: analog_sig_source_x
+  name: analog_sig_source_x_0_0
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: '1'
+    comment: ''
+    freq: '800'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    type: float
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1912
+    - 1464.0
+    rotation: 0
+    state: enabled
+- id: analog_sig_source_x
+  name: analog_sig_source_x_1
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: '1'
+    comment: ''
+    freq: '-800'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    type: complex
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1488
+    - 1096.0
+    rotation: 0
+    state: enabled
+- id: analog_sig_source_x
+  name: analog_sig_source_x_1_1
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: '1'
+    comment: ''
+    freq: '-800'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '-1.57'
+    samp_rate: samp_rate
+    type: complex
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1424
+    - 808.0
+    rotation: 0
+    state: enabled
+- id: analog_sig_source_x
+  name: analog_sig_source_x_4
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: gain * 200
+    comment: ''
+    freq: freq
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: samp_rate
+    type: complex
+    waveform: analog.GR_SIN_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 24
+    - 396.0
+    rotation: 0
+    state: disabled
+- id: audio_sink
+  name: audio_sink_0
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    device_name: modulation demoded audio
+    num_inputs: '1'
+    ok_to_block: 'True'
+    samp_rate: '48000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 3024
+    - 480.0
+    rotation: 0
+    state: disabled
+- id: band_pass_filter
+  name: band_pass_filter_0_0
+  parameters:
+    affinity: ''
+    alias: ''
+    beta: '6.76'
+    comment: ''
+    decim: '1'
+    gain: gain
+    high_cutoff_freq: 2e3
+    interp: '1'
+    low_cutoff_freq: '200'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: samp_rate
+    type: fir_filter_ccf
+    width: '20'
+    win: window.WIN_BLACKMAN
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1472
+    - 600.0
+    rotation: 0
+    state: true
+- id: band_pass_filter
+  name: band_pass_filter_0_0_0
+  parameters:
+    affinity: ''
+    alias: ''
+    beta: '6.76'
+    comment: ''
+    decim: '1'
+    gain: '1'
+    high_cutoff_freq: 4e3
+    interp: '1'
+    low_cutoff_freq: '200'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: samp_rate
+    type: null
