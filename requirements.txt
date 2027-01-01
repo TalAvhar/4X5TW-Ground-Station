@@ -1,0 +1,11 @@
+# Direct dependencies only; pip resolves the rest.
+Flask>=3.1
+skyfield>=1.49
+requests>=2.32
+pyserial>=3.5
+psutil>=5.9
+PyYAML>=6.0
+
+# Legacy transmit path (ConnectToHoopoenest.py) - only needed when transmitting.
+selenium>=4.11
+webdriver-manager>=4.0
