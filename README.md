@@ -15,6 +15,7 @@ Builds on my high school final project, [GSA – Ground Station Automation](http
 - Self-contained runtime (radioconda), runs on any computer without a system install
 
 ## Station design
+![System map](docs/system-map.png)
 - Fixed dual-band VHF/UHF Yagi on a heavy-duty az/el rotator
 - LimeSDR, computer and TX amplifier indoors; RX preamp near the antenna
 - Planned VHF/UHF relay switching and TX/RX path switching
